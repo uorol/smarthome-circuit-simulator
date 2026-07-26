@@ -1,0 +1,69 @@
+/* 元件內部接點示意：外部線路接到端子，綠線代表元件內目前導通。 */
+.component { width: 170px; min-height: 112px; overflow: visible; }
+.component::after { content: "端子"; position: absolute; top: 28px; right: -22px; color: #8b8e87; font: 700 7px monospace; letter-spacing: .08em; writing-mode: vertical-rl; }
+.component::after { content: none; }
+.component-head { min-height: 47px; padding: 7px 9px 6px; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.component-body { position: relative; min-height: 64px; display: flex; flex-direction: column; justify-content: center; padding: 5px 6px 18px; }
+.terminals { position: static; }
+.terminal { position: absolute; z-index: 4; min-width: 17px; padding: 16px 2px 2px; font-size: 8px; background: var(--paper); border: 1px solid #c7c9c2; border-radius: 5px; box-shadow: 0 3px 7px #252b2520; cursor: grab; touch-action: none; }
+.terminal::before { top: 3px; background: #fff; }
+.terminal.moving { cursor: grabbing; z-index: 8; box-shadow: 0 5px 12px #252b2540; }
+.component .toggle { margin: 0; padding: 5px 8px; font-size: 10px; }
+.dual-toggles { display: flex; flex-direction: column; gap: 2px; }
+.component .dual-toggles .toggle { padding: 2px 5px; font-size: 8px; }
+.internal-diagram { position: relative; width: 126px; height: 66px; margin-bottom: 2px; }
+.internal-diagram svg { position: absolute; inset: 8px 3px 15px; width: 120px; height: 44px; overflow: visible; }
+.internal-diagram svg circle { fill: var(--paper); stroke: #777b73; stroke-width: 3; }
+.internal-diagram svg path { fill: none; stroke-linecap: round; }
+.internal-diagram .fixed { stroke: #777b73; stroke-width: 3; }
+.internal-diagram .active-contact { stroke: var(--green); stroke-width: 4; filter: drop-shadow(0 0 2px #51a67555); }
+.internal-diagram .possible-contact { stroke: #b9bcb5; stroke-width: 2; stroke-dasharray: 3 5; }
+.internal-diagram .active-contact.dashed { stroke-dasharray: 8 4; animation: contact-flow .8s linear infinite; }
+.internal-diagram .open-contact { stroke: #9b9e97; stroke-width: 3; }
+@keyframes contact-flow { to { stroke-dashoffset: -12; } }
+.contact-label { position: absolute; font: 700 8px monospace; color: #777b73; }
+.contact-label.com { left: 0; top: 25px; }
+.contact-label.t1 { right: 0; top: 4px; }
+.contact-label.t2 { right: 0; top: 43px; }
+.conducting { position: absolute; bottom: -1px; left: 0; right: 0; text-align: center; font-size: 9px; color: var(--green); letter-spacing: .03em; }
+.relay-diagram { height: 57px; }
+.relay-diagram svg { inset: 0 3px 12px; }
+.toolbar-actions { display: flex; align-items: center; gap: 6px; }
+.wire-colors { display: flex; align-items: center; gap: 4px; margin-right: 5px; }
+.wire-colors > span { display: inline !important; margin-right: 2px; font-size: 10px; }
+.wire-colors button { width: 19px; height: 19px; min-width: 0; padding: 0; border-radius: 50%; background: var(--swatch, #fff); }
+.wire-colors button.auto { font: 700 9px monospace; color: #555; background: linear-gradient(135deg,#d94337 0 33%,#367fbd 33% 66%,#e0a426 66%); }
+.wire-colors button.active { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wire { stroke: var(--wire-color, #7b8179); }
+.wire.live,.wire.neutral { stroke: var(--wire-color, #7b8179); }
+.wire.short { stroke: #e12920 !important; }
+.wire.wireless-link { stroke: #8b5bb5; stroke-width: 3; stroke-dasharray: 5 7; animation: wireless-pulse 1.2s linear infinite; }
+@keyframes wireless-pulse { to { stroke-dashoffset: -24; } }
+.wireless-diagram { display: grid; place-items: center; color: #76509a; text-align: center; }
+.wireless-diagram span { font-size: 28px; line-height: 1; }
+.wireless-diagram b,.wireless-diagram small { display: block; font-size: 9px; }
+.wireless-diagram small { color: var(--muted); }
+.wireless-trigger { padding: 4px 7px; font-size: 9px; color: #76509a; }
+#wires { pointer-events: auto; }
+.wire { pointer-events: none; }
+.wire-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
+.wire.selected-wire { stroke-width: 7; filter: drop-shadow(0 0 4px #f0a52c); stroke-dasharray: 10 4; }
+#deleteWireBtn:disabled,#deleteComponentBtn:disabled { opacity: .4; cursor: not-allowed; }
+#screenshotBtn { color: #fff; background: var(--green); border-color: var(--green); }
+#screenshotBtn:disabled { opacity: .65; cursor: wait; }
+#autoLayoutBtn { color: #fff; background: #506477; border-color: #506477; }
+#autoLayoutBtn:disabled { opacity: .45; cursor: not-allowed; }
+.workspace-wrap { overflow: auto; }
+#backgroundImage { position: absolute; z-index: 0; max-width: none; pointer-events: none; user-select: none; transform-origin: 0 0; }
+#workspace.background-editing { cursor: grab; outline: 3px solid #8b5bb5; outline-offset: -3px; }
+#workspace.background-editing:active { cursor: grabbing; }
+#workspace.background-editing .component,#workspace.background-editing #wires { pointer-events: none; }
+.background-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 10px; padding: 8px 10px; background: #e8e6df; border: 1px solid var(--line); border-radius: 10px; }
+.background-controls label { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); }
+.background-controls input[type="range"] { width: 105px; accent-color: #76509a; }
+.background-controls output { min-width: 34px; color: var(--ink); font: 700 9px monospace; }
+.background-controls button { padding: 5px 8px; font-size: 10px; }
+.background-controls button.active { color: #fff; background: #76509a; border-color: #76509a; }
+.background-controls .export-background input { accent-color: var(--green); }
+.background-controls .canvas-size { color: #506477; font: 700 9px monospace; white-space: nowrap; }
+.component.selected-component { outline: 3px solid #e2a42c; outline-offset: 3px; box-shadow: 0 0 0 7px #e2a42c20,0 10px 28px #242c2425; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>住家配線實驗室</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="schematics.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">HOME WIRING LAB</span><h1>住家配線實驗室</h1></div>
+    <div class="supply"><span id="powerDot"></span><b>AC 110 V</b><button id="powerBtn">送電</button></div>
+  </header>
+  <main>
+    <aside>
+      <h2>元件</h2>
+      <p class="hint">點兩個端子完成接線；拖曳端子可自由調整它在元件周圍的位置。</p>
+      <div id="palette"></div>
+      <h2>範例電路</h2>
+      <div class="examples">
+        <button data-example="twoWay">傳統雙切</button>
+        <button data-example="t2">Aqara T2 單切</button>
+        <button data-example="t2TwoWay">Aqara T2 雙切</button>
+        <button data-example="t2Hybrid">T2 門口有線＋床頭無線</button>
+        <button data-example="m5">Sonoff M5</button>
+        <button data-example="m5Wireless">M5 門口＋R5 床邊</button>
+        <button data-example="short">短路示範</button>
+      </div>
+    </aside>
+    <section class="workspace-wrap">
+      <div class="toolbar">
+        <div><b id="circuitName">未命名電路</b><span id="modeText">未送電 · 可安全編輯</span></div>
+        <div class="toolbar-actions"><div id="wireColors" class="wire-colors" aria-label="新電線顏色"><span>線色</span><button class="active auto" data-color="auto" title="依端子自動判斷">A</button><button data-color="#d94337" style="--swatch:#d94337" title="紅色"></button><button data-color="#367fbd" style="--swatch:#367fbd" title="藍色"></button><button data-color="#e0a426" style="--swatch:#e0a426" title="黃色"></button><button data-color="#3f8a5b" style="--swatch:#3f8a5b" title="綠色"></button><button data-color="#30332f" style="--swatch:#30332f" title="黑色"></button></div><button id="backgroundUploadBtn">選擇底圖</button><input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="autoLayoutBtn">自動排版</button><button id="screenshotBtn">截圖 PNG</button><button id="deleteWireBtn" disabled>刪除線</button><button id="deleteComponentBtn" disabled>刪除元件</button><button id="undoBtn">復原</button><button id="clearBtn">清空</button></div>
+      </div>
+      <div id="backgroundControls" class="background-controls hidden">
+        <button id="backgroundMoveBtn">移動底圖</button>
+        <label>縮放 <input id="backgroundZoom" type="range" min="25" max="300" value="100"><output id="backgroundZoomValue">100%</output></label>
+        <label>透明度 <input id="backgroundOpacity" type="range" min="10" max="100" value="45"><output id="backgroundOpacityValue">45%</output></label>
+        <label class="export-background"><input id="includeBackgroundExport" type="checkbox" checked> 截圖含底圖</label>
+        <span id="canvasSizeLabel" class="canvas-size">畫布</span><button id="canvasFitBackgroundBtn">依底圖擴展</button><button id="canvasGrowBtn">擴大畫布</button>
+        <button id="backgroundResetBtn">重設位置</button><button id="backgroundClearBtn">清除底圖</button>
+      </div>
+      <div id="workspace">
+        <img id="backgroundImage" alt="使用者提供的配線底圖" class="hidden">
+        <svg id="wires" aria-hidden="true"></svg>
+        <div id="empty"><b>從左側加入元件</b><span>或載入一個範例電路開始</span></div>
+      </div>
+      <div class="legend"><span class="live">預設火線 L</span><span class="neutral">預設中性線 N</span><span class="traveler">自訂／控制線</span></div>
+    </section>
+    <aside class="inspector">
+      <h2>即時檢測</h2>
+      <div id="statusCard" class="status idle"><span id="statusIcon">○</span><div><b id="statusTitle">等待送電</b><p id="statusText">載入或建立電路後開始模擬。</p></div></div>
+      <div class="metrics"><div><span>亮燈</span><b id="litCount">0 / 0</b></div><div><span>危險路徑</span><b id="shortCount">0</b></div></div>
+      <h2>問題與提示</h2>
+      <div id="issues"><p class="muted">尚無檢測結果</p></div>
+      <div class="warning"><b>⚠ 規劃用途</b><p>本工具採理想化拓撲模型，不計線徑、接觸阻抗、漏電、感性負載與當地法規。實際施工須由合格電工斷電、驗電後進行。</p></div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
